@@ -1,12 +1,13 @@
 package main
 
 import (
+	"github.com/gliderlabs/ssh"
 	"os"
 	"syscall"
 	"time"
 )
 
-func handleResize(ptmx *os.File) {
+func handleResize(sshPty ssh.Pty, winCh <-chan ssh.Window, ptmx *os.File) {
 
 }
 

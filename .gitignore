@@ -1,3 +1,6 @@
 vendor/
+.idea/
 *.exe
 ssh_toolkits_cfg.json
+ssh_toolkits_arm
+ssh_toolkits_x86

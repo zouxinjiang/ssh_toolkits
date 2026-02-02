@@ -52,8 +52,8 @@ func main() {
 		HostSigners:                []sshd.Signer{signer},
 		Version:                    "toolkits",
 		KeyboardInteractiveHandler: nil,
-		PasswordHandler: func(ctx sshd.Context, password string) bool {
-			if ctx.User() == username && password == password {
+		PasswordHandler: func(ctx sshd.Context, authPassword string) bool {
+			if ctx.User() == username && authPassword == password {
 				return true
 			}
 			return false

@@ -42,7 +42,7 @@ func (h *SSH) Handle(sess sshd.Session) {
 		return
 	}
 
-	_, _, isPty := sess.Pty()
+	sshPty, winCh, isPty := sess.Pty()
 	if isPty && runtime.GOOS != "windows" { // pty
 		ptmx, err := pty.Start(exec.Command("bash"))
 		if err != nil {
@@ -51,7 +51,7 @@ func (h *SSH) Handle(sess sshd.Session) {
 			return
 		}
 		defer ptmx.Close()
-		handleResize(ptmx)
+		handleResize(sshPty, winCh, ptmx)
 		go func() {
 			_, _ = io.Copy(ptmx, sess)
 		}()
